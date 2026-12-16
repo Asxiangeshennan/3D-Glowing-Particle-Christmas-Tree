@@ -1,8 +1,8 @@
 <!--
 CSDN 发布提示（本注释在渲染后不可见，可保留或删除）
-- 推荐标题：只用一个 HTML 文件，手搓一棵会放烟花的 3D 粒子圣诞树
-- 备选标题 1：不用一张图片，我用 4.7 万个粒子在浏览器里种了棵圣诞树
-- 备选标题 2：3D 粒子圣诞树 × 极光 × 八音盒：一个前端文件搞定的圣诞浪漫
+- 推荐标题：3D 粒子圣诞树 × 极光 × 八音盒：一个前端文件搞定的圣诞浪漫
+- 备选标题 1：只用一个 HTML 文件，手搓一棵会放烟花的 3D 粒子圣诞树
+- 备选标题 2：不用一张图片，我用 4.7 万个粒子在浏览器里种了棵圣诞树
 - 备选标题 3：从零手搓 3D 粒子圣诞树：Three.js 极光、烟花与八音盒全解析
 - 文章标签：Three.js、WebGL、创意编程、前端、粒子特效、圣诞树、Web Audio、JavaScript
 - 文中配图与在线体验均使用 GitHub Pages 外链（https://asxiangeshennan.github.io/3D-Glowing-Particle-Christmas-Tree/...）。
@@ -10,7 +10,7 @@ CSDN 发布提示（本注释在渲染后不可见，可保留或删除）
 - 如果 CSDN 的标题栏已单独填写标题，发布时可删掉正文第一行 H1，避免出现两次标题。
 -->
 
-# 只用一个 HTML 文件，手搓一棵会放烟花的 3D 粒子圣诞树
+# 3D 粒子圣诞树 × 极光 × 八音盒：一个前端文件搞定的圣诞浪漫
 
 > 在线体验：<https://asxiangeshennan.github.io/3D-Glowing-Particle-Christmas-Tree/>  
 > 源码仓库：<https://github.com/Asxiangeshennan/3D-Glowing-Particle-Christmas-Tree>（MIT 开源，欢迎 Star）
