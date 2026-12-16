@@ -1,0 +1,13 @@
+# Dependencies (install with `npm install`)
+node_modules/
+
+# QA screenshots / local output
+aurora-noel-qa/
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

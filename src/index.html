@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#02050a" />
+    <meta
+      name="description"
+      content="Aurora Noël — 沉浸式 3D 粒子圣诞树。拖拽旋转、点击夜空绽放烟花、聆听八音盒，共度极光圣诞夜。"
+    />
+    <title>Aurora Noël · 极光粒子圣诞树</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050b16'/%3E%3Cpath d='M32 8c2 13 7.5 18.5 20.5 20.5C39.5 30.5 34 36 32 49c-2-13-7.5-18.5-20.5-20.5C24.5 26.5 30 21 32 8Z' fill='%23ffd98a'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*__CSS__*/
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <canvas
+        id="scene"
+        role="img"
+        aria-label="极光下的 3D 粒子圣诞树：翠绿与冰蓝粒子盘旋成树，金色花环缠绕，树顶是一颗闪耀的星，地面有倒影与魔法光环。"
+      ></canvas>
+
+      <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+      <div class="ui" id="ui">
+        <header class="brand reveal" style="--delay: 0.12s">
+          <div class="brand__crest" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path
+                d="M12 2.2c.62 5.3 2.9 7.58 8.2 8.2-5.3.62-7.58 2.9-8.2 8.2-.62-5.3-2.9-7.58-8.2-8.2 5.3-.62 7.58-2.9 8.2-8.2Z"
+                fill="currentColor"
+              />
+              <path
+                d="M19 16.4c.24 1.8 1.02 2.58 2.8 2.8-1.78.24-2.56 1.02-2.8 2.8-.24-1.78-1.02-2.56-2.8-2.8 1.78-.22 2.56-1 2.8-2.8Z"
+                fill="currentColor"
+                opacity=".6"
+              />
+            </svg>
+          </div>
+          <div class="brand__text">
+            <p class="brand__eyebrow">Aurora Particle Tree · MMXXVI</p>
+            <h1 class="brand__title"><em>Aurora</em> <span>Noël</span></h1>
+            <p class="brand__sub">极光粒子圣诞树</p>
+          </div>
+        </header>
+
+        <aside class="meta reveal" style="--delay: 0.24s" aria-label="日期与时间">
+          <p class="meta__date">25 · 12 · 2026</p>
+          <p class="meta__clock"><span id="clock">00:00:00</span><small>LOCAL</small></p>
+        </aside>
+
+        <section class="intro" id="intro" aria-label="圣诞祝福">
+          <p class="intro__eyebrow">A NIGHT OF LIGHT</p>
+          <h2 class="intro__title"><em>Merry</em> Christmas</h2>
+          <p class="intro__sub">愿星光落满你的圣诞夜</p>
+        </section>
+
+        <div class="hint reveal" style="--delay: 0.46s">
+          <span class="hint__mouse" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <rect x="7" y="3" width="10" height="18" rx="5" />
+              <path d="M12 7.2v3.6" />
+            </svg>
+          </span>
+          <span class="hint__desktop">拖动旋转 · 滚轮缩放 · 点击夜空绽放烟花</span>
+          <span class="hint__touch">单指旋转 · 双指缩放 · 轻触夜空绽放烟花</span>
+        </div>
+
+        <div class="stats reveal" style="--delay: 0.56s" aria-hidden="true">
+          <span><b id="statParticles">—</b> PARTICLES</span>
+          <i></i>
+          <span><b id="statFps">60</b> FPS</span>
+        </div>
+
+        <nav class="dock reveal" style="--delay: 0.34s" aria-label="场景控制">
+          <button class="dock__btn" id="btnFireworks" type="button" title="绽放烟花 (F / 空格)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 2.8v4.1M12 17.1v4.1M2.8 12h4.1M17.1 12h4.1M5.5 5.5l2.9 2.9M15.6 15.6l2.9 2.9M18.5 5.5l-2.9 2.9M8.4 15.6l-2.9 2.9" />
+              <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none" />
+            </svg>
+            <span>烟花</span>
+          </button>
+          <button class="dock__btn" id="btnMusic" type="button" aria-pressed="false" title="播放八音盒 (M)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 18V5.6l10-2v12.2" />
+              <circle cx="6.6" cy="18" r="2.4" />
+              <circle cx="16.6" cy="15.8" r="2.4" />
+            </svg>
+            <span>音乐</span>
+          </button>
+          <button class="dock__btn is-on" id="btnRotate" type="button" aria-pressed="true" title="自动旋转 (A)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.2 12a8.2 8.2 0 1 1-2.6-6" />
+              <path d="M20.4 3.8v5h-5" />
+            </svg>
+            <span>旋转</span>
+          </button>
+          <button class="dock__btn" id="btnReset" type="button" title="重置视角 (R)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="6.8" />
+              <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+              <path d="M12 2.4v2.8M12 18.8v2.8M2.4 12h2.8M18.8 12h2.8" />
+            </svg>
+            <span>重置</span>
+          </button>
+          <button class="dock__btn" id="btnFullscreen" type="button" aria-pressed="false" title="全屏 (Esc 退出)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M8.5 3.5H5.5a2 2 0 0 0-2 2v3M15.5 3.5h3a2 2 0 0 1 2 2v3M8.5 20.5h-3a2 2 0 0 1-2-2v-3M15.5 20.5h3a2 2 0 0 0 2-2v-3" />
+            </svg>
+            <span>全屏</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="loader" id="loader" role="status" aria-live="polite">
+        <div class="loader__inner">
+          <div class="loader__star" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path
+                d="M12 1.6c.68 5.9 3.2 8.42 9.1 9.1-5.9.68-8.42 3.2-9.1 9.1-.68-5.9-3.2-8.42-9.1-9.1 5.9-.68 8.42-3.2 9.1-9.1Z"
+                fill="currentColor"
+              />
+            </svg>
+          </div>
+          <p class="loader__title">Noël</p>
+          <div class="loader__bar"><span id="loaderBar"></span></div>
+          <p class="loader__note" id="loaderNote">正在点亮极光…</p>
+        </div>
+      </div>
+
+      <div class="fallback" id="fallback" role="alert" hidden>
+        <div class="fallback__card">
+          <p class="fallback__eyebrow">AURORA NOËL</p>
+          <h2 class="fallback__title">这片夜空暂时无法点亮</h2>
+          <p class="fallback__text" id="fallbackText">
+            当前浏览器或设备未能启动 WebGL。请使用最新版 Chrome、Edge、Safari 或 Firefox，并在浏览器设置中开启硬件加速后重试。
+          </p>
+          <button class="fallback__btn" type="button" onclick="location.reload()">重新载入</button>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="fallback" style="display: grid">
+          <div class="fallback__card">
+            <p class="fallback__eyebrow">AURORA NOËL</p>
+            <h2 class="fallback__title">需要启用 JavaScript</h2>
+            <p class="fallback__text">这棵粒子圣诞树由 WebGL 实时渲染，请在浏览器中启用 JavaScript 后刷新页面。</p>
+          </div>
+        </div>
+      </noscript>
+    </main>
+
+    <script>
+      /*__JS__*/
+    </script>
+  </body>
+</html>

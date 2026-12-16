@@ -1,0 +1,20 @@
+{
+  "name": "aurora-noel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aurora Noël — an immersive 3D particle Christmas tree.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "qa": "node scripts/qa.mjs",
+    "qa:mobile": "node scripts/mobile.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.50.0"
+  }
+}
