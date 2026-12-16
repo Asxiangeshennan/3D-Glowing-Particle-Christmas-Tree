@@ -1,5 +1,6 @@
 <!--
 CSDN 发布提示（本注释在渲染后不可见，可保留或删除）
+- CSDN 原文：https://blog.csdn.net/2503_93333717/article/details/172584397
 - 推荐标题：3D 粒子圣诞树 × 极光 × 八音盒：一个前端文件搞定的圣诞浪漫
 - 备选标题 1：只用一个 HTML 文件，手搓一棵会放烟花的 3D 粒子圣诞树
 - 备选标题 2：不用一张图片，我用 4.7 万个粒子在浏览器里种了棵圣诞树
@@ -13,7 +14,8 @@ CSDN 发布提示（本注释在渲染后不可见，可保留或删除）
 # 3D 粒子圣诞树 × 极光 × 八音盒：一个前端文件搞定的圣诞浪漫
 
 > 在线体验：<https://asxiangeshennan.github.io/3D-Glowing-Particle-Christmas-Tree/>  
-> 源码仓库：<https://github.com/Asxiangeshennan/3D-Glowing-Particle-Christmas-Tree>（MIT 开源，欢迎 Star）
+> 源码仓库：<https://github.com/Asxiangeshennan/3D-Glowing-Particle-Christmas-Tree>（MIT 开源，欢迎 Star）  
+> CSDN 原文：<https://blog.csdn.net/2503_93333717/article/details/172584397>
 
 先上图。这不是视频截图，也不是 AE 渲染，而是浏览器里实时跑出来的画面：
 
@@ -387,6 +389,7 @@ npm run build
 如果你愿意，它现在也可以变成你自己的：换一套配色、写上朋友的名字、换一首歌，或者加一个新的烟花形态，然后重新 `npm run build` 就好。整个项目是 MIT 开源的，所有源码和每一张配图都在仓库里。
 
 - 🌐 **在线体验**：<https://asxiangeshennan.github.io/3D-Glowing-Particle-Christmas-Tree/>
+- 📝 **CSDN 原文**：<https://blog.csdn.net/2503_93333717/article/details/172584397>
 - 💻 **GitHub 仓库**：<https://github.com/Asxiangeshennan/3D-Glowing-Particle-Christmas-Tree>
 - 📄 **License**：MIT（Copyright © 2026 Asxiangeshennan）
 

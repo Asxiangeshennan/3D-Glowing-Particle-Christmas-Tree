@@ -12,7 +12,7 @@
 [![Single File](https://img.shields.io/badge/single%20file-652%20KB-0ea5e9?style=flat-square)]()
 [![License](https://img.shields.io/badge/license-MIT-22c55e?style=flat-square)](LICENSE)
 
-[🌐 在线体验](https://asxiangeshennan.github.io/3D-Glowing-Particle-Christmas-Tree/) · [⬇ 单文件 index.html](./index.html) · [📖 源码](./src/) · [✍️ CSDN 文章](./docs/CSDN-article.md) · [⚖️ MIT License](LICENSE)
+[🌐 在线体验](https://asxiangeshennan.github.io/3D-Glowing-Particle-Christmas-Tree/) · [📝 CSDN 文章](https://blog.csdn.net/2503_93333717/article/details/172584397) · [⬇ 单文件 index.html](./index.html) · [📖 源码](./src/) · [⚖️ MIT License](LICENSE)
 
 ![Aurora Noël 极光粒子圣诞树](docs/images/hero.jpg)
 
@@ -51,6 +51,8 @@
 - 整个项目被打包成**一个约 652 KB 的 `index.html`**，不依赖任何图片、音频、字体或网络请求，断网也能打开。
 
 > 本仓库已开启 GitHub Pages：<https://asxiangeshennan.github.io/3D-Glowing-Particle-Christmas-Tree/> ，推送 `main` 分支后自动更新。
+
+> 📝 CSDN 文章（含完整技术拆解与二次开发指南）：<https://blog.csdn.net/2503_93333717/article/details/172584397>
 
 ---
 
